@@ -1,6 +1,6 @@
 # SafeTrail
 
-[![Demo Video](https://img.youtube.com/vi/zX_D5FCz2U8/maxresdefault.jpg)](https://youtu.be/zX_D5FCz2U8)
+[![Demo Video](https://img.youtube.com/vi/MWFxwZ4AW6Y/maxresdefault.jpg)](https://youtu.be/MWFxwZ4AW6Y)
 
 > Demo video: SafeTrail in action
 
