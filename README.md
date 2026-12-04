@@ -4,12 +4,12 @@
 
 > Demo video: SafeTrail in action
 
-<img width="1000" height="595" alt="ESP32 DevKit V1 38-pin diagram" src="https://github.com/user-attachments/assets/70127d7a-a3ee-4f65-bf13-512b797dd93b" />
+<img width="1000" height="595" alt="ESP32 DevKit V1 38-pin diagram" src="images/esp32-devkit-v1.jpg" />
 
 > ESP32 DevKit V1 — 38-pin reference diagram
 
-<img width="3300" height="2550" alt="ThingSpeak channel configuration" src="https://github.com/user-attachments/assets/72e97ac5-16a4-4a7b-ad51-3bad6b4a6d77" />
-<img width="3300" height="821" alt="SafeTrail dashboard" src="https://github.com/user-attachments/assets/204edfba-201b-4836-b73e-15e86bf4d2f0" />
+<img width="1000" height="773" alt="ThingSpeak channel configuration" src="images/thingspeak-channel.jpg" />
+<img width="1000" height="249" alt="SafeTrail dashboard" src="images/safetrail-dashboard.jpg" />
 
 > Dashboard view: sensor data is uploaded to ThingSpeak and displayed through a private API so the user’s movement and safety status can be monitored in real time.
 
