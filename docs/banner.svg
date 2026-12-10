@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="SafeTrail ESP32 smart safety wearable">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04121f"/><stop offset=".55" stop-color="#063b4d"/><stop offset="1" stop-color="#065f46"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
+  <circle cx="1020" cy="70" r="150" fill="#22d3ee" opacity=".12"/>
+  <circle cx="1080" cy="270" r="180" fill="#34d399" opacity=".12"/>
+  <path d="M70 245 C260 150 390 285 560 190 S900 95 1130 175" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <circle cx="560" cy="190" r="10" fill="#34d399"/><circle cx="900" cy="125" r="8" fill="#22d3ee"/>
+  <text x="70" y="118" font-family="Arial, sans-serif" font-size="82" font-weight="800" fill="#ffffff">SafeTrail</text>
+  <text x="74" y="168" font-family="Arial, sans-serif" font-size="30" fill="#cffafe">ESP32 Smart Safety Wearable</text>
+  <text x="74" y="212" font-family="Arial, sans-serif" font-size="22" fill="#a7f3d0">GPS · GSM · Geofencing · KNN Risk Detection · SOS</text>
+</svg>

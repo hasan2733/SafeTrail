@@ -1,31 +1,49 @@
+<div align="center">
+
+<img src="docs/banner.svg" alt="SafeTrail — ESP32 smart safety wearable" width="100%" />
+
 # SafeTrail
 
-[![Demo Video](https://img.youtube.com/vi/MWFxwZ4AW6Y/maxresdefault.jpg)](https://youtu.be/MWFxwZ4AW6Y)
+### ESP32 Smart Safety Wearable with GPS, GSM, Geofencing & Risk Detection
 
-> Demo video: SafeTrail in action
+[![Demo Video](https://img.shields.io/badge/▶_Watch_Demo-YouTube-red?style=for-the-badge)](https://youtu.be/MWFxwZ4AW6Y)
+[![ESP32](https://img.shields.io/badge/ESP32-DevKit_V1-black?style=for-the-badge&logo=espressif)](https://github.com/hasan2733/SafeTrail)
+[![Arduino](https://img.shields.io/badge/Arduino-C%2B%2B-00979D?style=for-the-badge&logo=arduino&logoColor=white)](SafeTrail.ino)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 
-<img width="1000" height="595" alt="ESP32 DevKit V1 38-pin diagram" src="images/esp32-devkit-v1.jpg" />
+**Motion sensing · KNN risk classification · GPS geofencing · SOS alerts · SMS fallback · ThingSpeak monitoring**
 
-> ESP32 DevKit V1 — 38-pin reference diagram
+[▶ Watch the demo](https://youtu.be/MWFxwZ4AW6Y) · [Features](#-key-features) · [Hardware](#-hardware-components) · [Wiring](#-actual-wiring-summary) · [Setup](#-setup-instructions) · [Safety notes](#-safety--limitations)
 
-<img width="1000" height="773" alt="ThingSpeak channel configuration" src="images/thingspeak-channel.jpg" />
-<img width="1000" height="249" alt="SafeTrail dashboard" src="images/safetrail-dashboard.jpg" />
+</div>
 
-> Dashboard view: sensor data is uploaded to ThingSpeak and displayed through a private API so the user’s movement and safety status can be monitored in real time.
+---
+
+## 🎬 Demo
+
+[![SafeTrail demo video](https://img.youtube.com/vi/MWFxwZ4AW6Y/maxresdefault.jpg)](https://youtu.be/MWFxwZ4AW6Y)
+
+> ▶ **Watch SafeTrail in action:** https://youtu.be/MWFxwZ4AW6Y
+
+<div align="center">
+  <img src="images/ai-generated-safetrail-illustration.svg" alt="AI-generated illustration of the SafeTrail ESP32 safety wearable concept — not a real photo" width="100%" />
+  <br />
+  <sub><em>AI-generated illustration — not a real photo or screenshot. Real project images are shown below.</em></sub>
+</div>
+
+## ✨ Overview
 
 SafeTrail is a personal safety and emergency-response wearable built around the ESP32 microcontroller. It combines environmental sensing, motion analysis, GPS tracking, geofencing, emergency alerting, and cloud monitoring in a compact embedded system.
 
 The current implementation includes a K-Nearest Neighbors (KNN) risk classifier, geofence logic, OLED status feedback, SMS fallback alerts, and ThingSpeak-based cloud monitoring.
 
-## Overview
-
 SafeTrail continuously monitors:
 
-- Motion and impact using the MPU6050
-- Temperature and humidity using the DHT22
-- Location using a GPS module
-- User safety-zone status using geofencing
-- Emergency conditions using KNN-based risk classification
+- **Motion and impact** using the MPU6050
+- **Temperature and humidity** using the DHT22
+- **Location** using a GPS module
+- **Safety-zone status** using geofencing
+- **Emergency conditions** using KNN-based risk classification
 
 When a risky state is detected or the user triggers SOS, the system can:
 
@@ -36,7 +54,7 @@ When a risky state is detected or the user triggers SOS, the system can:
 
 ---
 
-## Key Features
+## 🚀 Key Features
 
 - ESP32-based embedded safety system
 - MPU6050 accelerometer and gyroscope for motion and fall detection
@@ -44,7 +62,7 @@ When a risky state is detected or the user triggers SOS, the system can:
 - GPS tracking with real-time geofence checking
 - KNN risk classifier with five features and four safety states
 - OLED UI with multiple display themes
-- Three-button interface: SOS, SAFE, and THEME
+- Three-button interface: **SOS**, **SAFE**, and **THEME**
 - Buzzer and vibration alert system
 - SIM800L SMS emergency-alert fallback
 - Wi-Fi and ThingSpeak cloud upload
@@ -52,9 +70,51 @@ When a risky state is detected or the user triggers SOS, the system can:
 
 ---
 
-## System Architecture
+## 🖼️ Project Gallery
 
-The SafeTrail firmware is organized around these core blocks:
+<div align="center">
+  <img width="1000" height="595" alt="ESP32 DevKit V1 38-pin diagram" src="images/esp32-devkit-v1.jpg" />
+  <br />
+  <sub>ESP32 DevKit V1 — 38-pin reference diagram</sub>
+</div>
+
+<br />
+
+<div align="center">
+  <img width="1000" height="773" alt="ThingSpeak channel configuration" src="images/thingspeak-channel.jpg" />
+  <br />
+  <sub>ThingSpeak channel configuration</sub>
+</div>
+
+<br />
+
+<div align="center">
+  <img width="1000" height="249" alt="SafeTrail dashboard" src="images/safetrail-dashboard.jpg" />
+  <br />
+  <sub>Dashboard view: sensor data is uploaded to ThingSpeak and displayed through a private API so the user’s movement and safety status can be monitored in real time.</sub>
+</div>
+
+---
+
+## 🧭 System Architecture
+
+```mermaid
+flowchart LR
+    MPU[MPU6050<br/>motion] --> ESP[ESP32]
+    DHT[DHT22<br/>temperature & humidity] --> ESP
+    GPS[NEO-6M GPS<br/>location] --> ESP
+    BTN[SOS / SAFE / THEME<br/>buttons] --> ESP
+    ESP --> KNN[KNN risk classifier]
+    ESP --> GEO[Geofence check]
+    KNN --> STATE[SAFE · CAUTION<br/>WARNING · EMERGENCY]
+    GEO --> STATE
+    STATE --> OLED[OLED display]
+    STATE --> ALERT[Buzzer + vibration]
+    STATE --> SMS[SIM800L SMS alert]
+    ESP --> CLOUD[ThingSpeak cloud]
+```
+
+The firmware is organized around four core blocks:
 
 1. **Sensing Layer**
    - MPU6050: acceleration and angular velocity
@@ -80,7 +140,7 @@ The SafeTrail firmware is organized around these core blocks:
 
 ---
 
-## Hardware Components
+## 🔩 Hardware Components
 
 | Component | Specifications | Purpose |
 |-----------|---------------|---------|
@@ -97,7 +157,7 @@ The SafeTrail firmware is organized around these core blocks:
 
 ---
 
-## Actual Wiring Summary
+## 🔌 Actual Wiring Summary
 
 This project matches the current firmware in `SafeTrail.ino`.
 
@@ -130,7 +190,7 @@ This project matches the current firmware in `SafeTrail.ino`.
 
 ---
 
-## KNN Risk Classifier
+## 🧠 KNN Risk Classifier
 
 The firmware includes a working KNN classifier designed to estimate user risk from five normalized features:
 
@@ -167,13 +227,11 @@ Labels used in the model:
 
 The code includes a verbose KNN test command that displays nearest neighbors and vote counts in the serial console.
 
-### Important Note
-
-The training data in the current code is a placeholder dataset intended for prototype validation. For real-world deployment, it should be replaced with field-collected and labeled user data to improve classification accuracy and reliability.
+> **Important:** The training data in the current code is a placeholder dataset intended for prototype validation. For real-world deployment, it should be replaced with field-collected and labeled user data to improve classification accuracy and reliability.
 
 ---
 
-## Geofencing Logic
+## 📍 Geofencing Logic
 
 SafeTrail tracks a safe-zone center point and radius:
 
@@ -187,7 +245,46 @@ This helps detect when the user has moved outside the defined safe region.
 
 ---
 
-## Serial Console Commands
+## 🛡️ Safety States
+
+The system uses four safety states:
+
+| State | Meaning |
+|-------|---------|
+| 🟢 **SAFE** | Normal condition |
+| 🟡 **CAUTION** | Elevated risk |
+| 🟠 **WARNING** | High risk |
+| 🔴 **EMERGENCY** | Emergency response required |
+
+Emergency behavior can be triggered by:
+
+- Repeated SOS presses
+- Sustained KNN emergency detection
+- Geofence-breach conditions
+- Manual emergency confirmation flow
+
+The SAFE button clears the emergency state after confirmation.
+
+---
+
+## ☁️ Cloud Integration
+
+The firmware uploads data to ThingSpeak using ESP32 Wi-Fi.
+
+Uploaded fields include:
+
+- GPS latitude
+- GPS longitude
+- Risk score
+- Temperature
+- Humidity
+- Safety state
+
+This allows real-time monitoring from a web dashboard or other cloud interface. The repository also includes `safetrail-dashboard.html`.
+
+---
+
+## 💻 Serial Console Commands
 
 The project includes a serial test console for debugging and validation.
 
@@ -220,44 +317,7 @@ This runs the KNN test with custom values and prints the nearest neighbors and v
 
 ---
 
-## Safety States
-
-The system uses four safety states:
-
-- SAFE
-- CAUTION
-- WARNING
-- EMERGENCY
-
-Emergency behavior can be triggered by:
-
-- Repeated SOS presses
-- Sustained KNN emergency detection
-- Geofence-breach conditions
-- Manual emergency confirmation flow
-
-The SAFE button clears the emergency state after confirmation.
-
----
-
-## Cloud Integration
-
-The firmware uploads data to ThingSpeak using ESP32 Wi-Fi.
-
-Uploaded fields include:
-
-- GPS latitude
-- GPS longitude
-- Risk score
-- Temperature
-- Humidity
-- Safety state
-
-This allows real-time monitoring from a web dashboard or other cloud interface.
-
----
-
-## Libraries Required
+## 📚 Libraries Required
 
 The project uses these libraries:
 
@@ -273,7 +333,7 @@ The project uses these libraries:
 
 ---
 
-## Setup Instructions
+## ⚙️ Setup Instructions
 
 1. Install the ESP32 board package in the Arduino IDE.
 2. Install the required libraries listed above.
@@ -286,13 +346,13 @@ The project uses these libraries:
    - `GUARDIAN_PHONE`
 6. Set the safe-zone center and radius in the firmware if needed.
 7. Verify all wiring and power connections.
-8. Upload the sketch and open the Serial Monitor at 115200 baud.
+8. Upload the sketch and open the Serial Monitor at **115200 baud**.
 
-> Do not commit Wi-Fi passwords, API keys, or phone numbers to a public repository. Use a local configuration file or another secure method for deployment credentials.
+> ⚠️ Do not commit Wi-Fi passwords, API keys, or phone numbers to a public repository. Use a local configuration file or another secure method for deployment credentials.
 
 ---
 
-## Operational Behavior
+## 🔄 Operational Behavior
 
 During runtime, SafeTrail:
 
@@ -306,7 +366,7 @@ During runtime, SafeTrail:
 
 ---
 
-## Troubleshooting Tips
+## 🛠️ Troubleshooting
 
 ### Wi-Fi not connecting
 
@@ -335,20 +395,61 @@ During runtime, SafeTrail:
 
 ---
 
-## Project Notes
+## 📁 Project Structure
 
-This repository is intended as an embedded-systems safety prototype and demonstration project. The current code supports testing, simulation, and hardware validation. Some components, especially the KNN training data and emergency workflows, should be tested with real field data and reviewed carefully before use in a production safety system.
+```text
+SafeTrail/
+├── SafeTrail.ino                  # Main ESP32 firmware
+├── safetrail-dashboard.html       # Dashboard page
+├── Test_Component/                # Individual component test sketches
+│   ├── test_ble.ino
+│   ├── test_buzzer.ino
+│   ├── test_dht22.ino
+│   ├── test_led.ino
+│   ├── test_mpu6050.ino
+│   ├── test_neo6m.ino
+│   ├── test_oled_0.96_i2c.ino
+│   ├── test_push_button.ino
+│   ├── test_sim800l.ino
+│   ├── test_vibration_motor.ino
+│   └── test_wifi.ino
+├── images/                        # README images
+├── docs/                          # README banner
+├── others/
+│   └── SafeTrail_Bangla_Line_by_Line.md
+├── LICENSE
+└── README.md
+```
 
 ---
 
-## License
+## ⚠️ Safety & Limitations
 
-This project is part of the Embedded Systems Lab curriculum.
+This repository is an embedded-systems safety prototype and demonstration project. The current code supports testing, simulation, and hardware validation.
+
+- The KNN training data is a placeholder dataset, not field-collected production data.
+- GPS, GSM, and Wi-Fi availability affect location, SMS, and cloud features.
+- Emergency workflows should be tested with real field data and reviewed carefully before use in a production safety system.
+- SafeTrail is not a substitute for emergency services or a certified safety device.
 
 ---
 
-## Author
+## 📄 License
 
-- Abid Hasan
-- SEU CSE
-- Portfolio: https://abidhasan27.me
+This project is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+
+---
+
+## 👨‍💻 Author
+
+**Abid Hasan** — SEU CSE
+
+- 🌐 Portfolio: https://abidhasan27.me
+- 🐙 GitHub: https://github.com/hasan2733
+- 💼 LinkedIn: https://www.linkedin.com/in/abid-hasan-592083282
+
+<div align="center">
+
+**SafeTrail — sense risk early, alert fast, stay connected.**
+
+</div>
